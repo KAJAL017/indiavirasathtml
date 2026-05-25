@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Virasat - Ethnic Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap');
+        
+        :root {
+            /* Judge.me Colors */
+            --jdgm-primary-color: #EA6894;
+            --jdgm-secondary-color: rgba(234, 104, 148, 0.1);
+            --jdgm-star-color: #FFBF00;
+            --jdgm-write-review-text-color: white;
+            --jdgm-write-review-bg-color: #EA6894;
+            --jdgm-paginate-color: #EA6894;
+            --jdgm-border-radius: 0;
+            --jdgm-reviewer-name-color: #EA6894;
+            
+            /* Bootstrap Variables */
+            --bs-primary: #171717;
+            --bs-primary-rgb: 23, 23, 23;
+            --bs-secondary: #404040;
+            --bs-secondary-rgb: 64, 64, 64;
+            --bs-tertiary: #737373;
+            --bs-tertiary-rgb: 115, 115, 115;
+            --bs-body-bg: #ffffff;
+            --bs-body-bg-rgb: 255, 255, 255;
+            --bs-body-color: #171717;
+            --bs-body-color-rgb: 23, 23, 23;
+            --bs-success: #e96894;
+            --bs-success-rgb: 233, 104, 148;
+            --bs-warning: #b76e79;
+            --bs-warning-rgb: 183, 110, 121;
+            --bs-danger: #ff0290;
+            --bs-danger-rgb: 255, 2, 144;
+            --bs-info: #fde6ec;
+            --bs-info-rgb: 253, 230, 236;
+            
+            /* Layout */
+            --bs-container-max-width: 1600px;
+            --bs-border-radius: .3rem;
+            --bs-border-opacity: 75%;
+            
+            /* Typography */
+            --bs-body-font-family: Montserrat, sans-serif;
+            --bs-body-font-weight: 400;
+            --bs-headings-font-family: Roboto, sans-serif;
+            --bs-headings-font-weight: 400;
+            --bs-headings-text-transform: uppercase;
+            --bs-headings-letter-spacing: .1rem;
+            
+            /* Shadows */
+            --bs-box-shadow-sm: 0 .125rem .25rem rgba(var(--bs-body-color-rgb), .075);
+            --bs-box-shadow-md: 0 .25rem .5rem rgba(var(--bs-body-color-rgb), .125);
+            --bs-box-shadow-lg: 0 .5rem 1rem rgba(var(--bs-body-color-rgb), .175);
+            --bs-focus-box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .125);
+            --bs-box-shadow: var(--bs-box-shadow-md);
+            
+            /* Dialog */
+            --bs-dialog-backdrop-color-rgb: var(--bs-body-color-rgb);
+            --bs-dialog-backdrop-opacity: 50%;
+            --bs-dialog-backdrop-blur: 5px;
+            
+            /* Links */
+            --bs-link-color: currentColor;
+            --bs-link-color-rgb: currentColor;
+            --bs-link-hover-color: currentColor;
+            --bs-link-hover-color-rgb: currentColor;
+            --bs-border-color: rgba(var(--text-color-rgb, var(--bs-body-color-rgb)), var(--bs-border-opacity));
+            
+            /* Animation */
+            --animate-duration: 1s;
+            --animate-delay: 1s;
+            --animate-repeat: 1;
+            
+            /* Icons */
+            --icon-chevron-up: url(data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-6-6-6 6'/%3E%3C/svg%3E);
+            --icon-chevron-down: url(data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--bs-body-font-family);
+            font-weight: var(--bs-body-font-weight);
+            color: var(--bs-body-color);
+            background-color: var(--bs-body-bg);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--bs-body-font-family);
+            font-weight: var(--bs-headings-font-weight);
+            text-transform: var(--bs-headings-text-transform);
+            letter-spacing: var(--bs-headings-letter-spacing);
+        }
+        
+        * {
+            font-family: var(--bs-body-font-family);
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--bs-box-shadow-lg);
+        }
+        
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-image-hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .product-image-hover {
+            opacity: 1;
+        }
+        
+        .add-to-cart-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover .add-to-cart-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .cart-sidebar.active {
+            transform: translateX(0);
+        }
+        
+        .overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.5), rgba(0,0,0,0.2));
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Marquee Animation */
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+        }
+        
+        .marquee-content {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .marquee-item {
+            padding: 0 2rem;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+        
+        /* Navbar Styles */
+        #navbar-wrapper {
+            --bs-bg-opacity: 100%;
+            --bs-border-opacity: 25%;
+            background-image: linear-gradient(360deg, rgba(var(--text-color-rgb), 0%), rgba(var(--text-color-rgb), 0));
+        }
+        
+        /* Enable hover dropdown on desktop only */
+        @media (min-width: 992px) {
+            .navbar .dropdown:hover > .dropdown-menu {
+                display: block;
+                margin-top: 0;
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            
+            .navbar .dropdown-menu {
+                display: none;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.2s ease, visibility 0.2s ease;
+            }
+        }
+        
+        /* Nav Styles */
+        .nav {
+            --bs-nav-link-padding-x: 1rem;
+            --bs-nav-link-padding-y: .5rem;
+            --bs-nav-link-color: #000000;
+            --bs-nav-link-hover-color: #000000;
+            display: flex;
+            flex-wrap: nowrap;
+            padding-left: 0;
+            margin-bottom: 0;
+            list-style: none;
+            gap: 0;
+        }
+        
+        .justify-content-center {
+            justify-content: center !important;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            display: block;
+            padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x);
+            font-size: 1rem !important;
+            font-weight: 400 !important;
+            color: #000000 !important;
+            text-decoration: none !important;
+            transition: color 0.15s ease-in-out;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+        
+        .nav-link:hover {
+            color: #000000 !important;
+        }
+        
+        .dropdown-toggle::after {
+            display: inline-block;
+            margin-left: 0.4em;
+            vertical-align: 0.15em;
+            content: "";
+            border-top: 0.35em solid;
+            border-right: 0.35em solid transparent;
+            border-bottom: 0;
+            border-left: 0.35em solid transparent;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            z-index: 1000;
+            min-width: 10rem;
+            padding: 0.5rem 0;
+            margin: 0;
+            font-size: 0.875rem;
+            color: #212529;
+            text-align: left;
+            list-style: none;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid rgba(0,0,0,.15);
+            border-radius: 0.25rem;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,.175);
+        }
+        
+        .dropdown-item {
+            display: block;
+            width: 100%;
+            padding: 0.5rem 1rem;
+            clear: both;
+            font-weight: 400;
+            color: #212529;
+            text-align: inherit;
+            text-decoration: none;
+            white-space: nowrap;
+            background-color: transparent;
+            border: 0;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #171717;
+        }
+        
+        .d-flex {
+            display: flex !important;
+        }
+        
+        .align-items-center {
+            align-items: center !important;
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+    
+    <!-- Top Announcement Bar with Marquee -->
+    <div class="text-white py-3 text-sm font-medium overflow-hidden" style="background-color: rgb(183, 110, 121);">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span class="marquee-item">|| 80% Off For Your First Orders, Use Code "FIRST80" ||</span>
+                <span class="marquee-item">|| Get ₹100 Off+ On All The Prepaid Orders ||</span>
+                <span class="marquee-item">|| COD Available ||</span>
+                <span class="marquee-item">|| Free Shipping In INDIA ||</span>
+                <span class="marquee-item">|| 80% Off For Your First Orders, Use Code "FIRST80" ||</span>
+                <span class="marquee-item">|| Get ₹100 Off+ On All The Prepaid Orders ||</span>
+                <span class="marquee-item">|| COD Available ||</span>
+                <span class="marquee-item">|| Free Shipping In INDIA ||</span>
+                <span class="marquee-item">|| 80% Off For Your First Orders, Use Code "FIRST80" ||</span>
+                <span class="marquee-item">|| Get ₹100 Off+ On All The Prepaid Orders ||</span>
+                <span class="marquee-item">|| COD Available ||</span>
+                <span class="marquee-item">|| Free Shipping In INDIA ||</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header/Navbar Desktop -->
+    <header id="navbar-wrapper" class="bg-white shadow-sm sticky top-0 z-50">
+        <!-- Desktop Navbar -->
+        <nav id="navbar-desktop" class="navbar container mx-auto px-6 py-4 hidden lg:block" style="max-width: 1450px;">
+            <div class="flex items-center justify-between">
+                <!-- Logo (col-4) -->
+                <div class="flex items-center justify-start" style="width: 25%;">
+                    <a href="#" class="flex items-center">
+                        <img src="https://indianvirasat.com/cdn/shop/files/logo_393_da886e95-4594-4a48-9e39-bb36fb6fa1be.png?height=136&v=1762570639" alt="Indian Virasat" class="h-14 lg:h-16" width="267" height="68" loading="lazy">
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation (col-10) -->
+                <ul class="nav-desktop-menu nav justify-content-center" style="width: 50%;">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="/collections/new-arrivals">NEW ARRIVALS</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="/collections/all">ALL</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="/collections/ethnic-dress-1">ETHNIC DRESS</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-display="static" aria-expanded="false" role="button">ETHNIC SETS</a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="/collections/suit-sets" data-has-subtitle="false">
+                                    <div class="d-flex align-items-center">
+                                        <div>SUIT &amp; SETS</div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/collections/sharara-set" data-has-subtitle="false">
+                                    <div class="d-flex align-items-center">
+                                        <div>SHARARA SET</div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="/collections/western-wear-1">WESTERN</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="/pages/wholesale">WHOLESALE</a>
+                    </li>
+                </ul>
+                
+                <!-- Icons (col-4) -->
+                <div class="flex items-center justify-end space-x-4 text-xl" style="width: 25%;">
+                    <button class="hover:text-gray-600 transition" aria-label="Account">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                    <button class="hover:text-gray-600 transition" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                    <button class="hover:text-gray-600 transition relative" aria-label="Wishlist">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span class="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button id="cartBtn" class="hover:text-gray-600 transition relative" aria-label="Cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="10" cy="20.5" r="1"></circle>
+                            <circle cx="18" cy="20.5" r="1"></circle>
+                            <path d="M2.5 2.5h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6l1.6-8.4H7.1"></path>
+                        </svg>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Navbar -->
+        <nav id="navbar-mobile" class="navbar container mx-auto px-6 py-3 lg:hidden">
+            <div class="flex items-center justify-between w-full">
+                <!-- Left Icons (col-5) -->
+                <div class="flex items-center space-x-2">
+                    <button id="mobileMenuBtn" class="hover:text-gray-600 transition" aria-label="Menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <button class="hover:text-gray-600 transition" aria-label="Search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Center Logo (col-8) -->
+                <div class="flex-1 flex justify-center">
+                    <a href="#" class="flex items-center">
+                        <img src="https://indianvirasat.com/cdn/shop/files/logo_393_da886e95-4594-4a48-9e39-bb36fb6fa1be.png?height=176&v=1762570639" alt="Indian Virasat" class="h-12" width="346" height="88" loading="lazy">
+                    </a>
+                </div>
+                
+                <!-- Right Icons (col-5) -->
+                <div class="flex items-center space-x-2 justify-end">
+                    <button class="hover:text-gray-600 transition relative" aria-label="Wishlist">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <span class="absolute -top-2 -right-2 bg-black text-white text-xs w-4 h-4 rounded-full flex items-center justify-center text-[10px]">0</span>
+                    </button>
+                    <button id="cartBtnMobile" class="hover:text-gray-600 transition relative" aria-label="Cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="10" cy="20.5" r="1"></circle>
+                            <circle cx="18" cy="20.5" r="1"></circle>
+                            <path d="M2.5 2.5h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6l1.6-8.4H7.1"></path>
+                        </svg>
+                        <span id="cartCountMobile" class="absolute -top-2 -right-2 bg-black text-white text-xs w-4 h-4 rounded-full flex items-center justify-center text-[10px]">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white shadow-2xl z-50 overflow-y-auto">
+        <div class="p-6">
+            <button id="closeMobileMenu" class="text-2xl mb-8">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Navigation Links -->
+            <ul class="space-y-4 text-sm font-medium mb-9">
+                <li><a href="#new-arrivals" class="block hover:text-gray-600 transition py-2">NEW ARRIVALS</a></li>
+                <li><a href="#collections" class="block hover:text-gray-600 transition py-2">ALL</a></li>
+                <li><a href="#ethnic-dress" class="block hover:text-gray-600 transition py-2">ETHNIC DRESS</a></li>
+                <li class="collapse-wrapper">
+                    <button id="ethnicSetsToggle" class="w-full flex items-center justify-between hover:text-gray-600 transition py-2">
+                        <span>ETHNIC SETS</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9l6 6 6-6"></path>
+                        </svg>
+                    </button>
+                    <ul id="ethnicSetsMenu" class="hidden pl-4 mt-2 space-y-2">
+                        <li><a href="#suit-sets" class="block text-sm text-gray-600 hover:text-gray-900 py-2">SUIT & SETS</a></li>
+                        <li><a href="#sharara-set" class="block text-sm text-gray-600 hover:text-gray-900 py-2">SHARARA SET</a></li>
+                    </ul>
+                </li>
+                <li><a href="#western" class="block hover:text-gray-600 transition py-2">WESTERN</a></li>
+                <li><a href="#wholesale" class="block hover:text-gray-600 transition py-2">WHOLESALE</a></li>
+            </ul>
+            
+            <!-- Social Icons -->
+            <div class="text-center mb-5">
+                <ul class="flex justify-center space-x-4">
+                    <li>
+                        <a href="https://www.facebook.com/indianvirasat/" target="_blank" aria-label="Facebook" class="hover:text-gray-600 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"></path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/indianvirasat/" target="_blank" aria-label="Instagram" class="hover:text-gray-600 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16.98 0a6.9 6.9 0 0 1 5.08 1.98A6.94 6.94 0 0 1 24 7.02v9.96c0 2.08-.68 3.87-1.98 5.13A7.14 7.14 0 0 1 16.94 24H7.06a7.06 7.06 0 0 1-5.03-1.89A6.96 6.96 0 0 1 0 16.94V7.02C0 2.8 2.8 0 7.02 0h9.96zm.05 2.23H7.06c-1.45 0-2.7.43-3.53 1.25a4.82 4.82 0 0 0-1.3 3.54v9.92c0 1.5.43 2.7 1.3 3.58a5 5 0 0 0 3.53 1.25h9.88a5 5 0 0 0 3.53-1.25 4.73 4.73 0 0 0 1.4-3.54V7.02a5 5 0 0 0-1.3-3.49 4.82 4.82 0 0 0-3.54-1.3zM12 5.76c3.39 0 6.2 2.8 6.2 6.2a6.2 6.2 0 0 1-12.4 0 6.2 6.2 0 0 1 6.2-6.2zm0 2.22a3.99 3.99 0 0 0-3.97 3.97A3.99 3.99 0 0 0 12 15.92a3.99 3.99 0 0 0 3.97-3.97A3.99 3.99 0 0 0 12 7.98zm6.44-3.77a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"></path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://x.com/indianvirasat" target="_blank" aria-label="X" class="hover:text-gray-600 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 255 239">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <g transform="translate(-1, -9)" fill="currentColor" fill-rule="nonzero">
+                                        <g transform="translate(1, 9)">
+                                            <path d="M0.621715062,0 L99.074372,131.822652 L0,239 L22.2976578,239 L109.037101,145.164644 L179.120186,239 L255,239 L151.007964,99.7625789 L243.225634,0 L220.927976,0 L141.045235,86.4205874 L76.5015288,0 L0.621715062,0 L0.621715062,0 Z M33,17 L67.897684,17 L222,223 L187.102316,223 L33,17 Z"></path>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://in.pinterest.com/indianvirasat1/" target="_blank" aria-label="Pinterest" class="hover:text-gray-600 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0a12 12 0 0 0-4.82 23c-.03-.85 0-1.85.21-2.76l1.55-6.54s-.39-.77-.39-1.9c0-1.78 1.03-3.1 2.32-3.1 1.09 0 1.62.81 1.62 1.8 0 1.09-.7 2.73-1.06 4.25-.3 1.27.63 2.31 1.89 2.31 2.27 0 3.8-2.92 3.8-6.38 0-2.63-1.77-4.6-4.99-4.6a5.68 5.68 0 0 0-5.9 5.75c0 1.05.3 1.78.78 2.35.23.27.26.37.18.67l-.25.97c-.08.3-.32.4-.6.3-1.67-.69-2.46-2.52-2.46-4.59 0-3.4 2.88-7.5 8.58-7.5 4.58 0 7.6 3.32 7.6 6.88 0 4.7-2.62 8.22-6.48 8.22-1.3 0-2.51-.7-2.93-1.5l-.84 3.3c-.26.93-.76 1.86-1.21 2.58A11.99 11.99 0 0 0 24 12 12 12 0 0 0 12 0z"></path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/channel/UCgDsFvXqaD6GMIj4EZmgmXw" target="_blank" aria-label="YouTube" class="hover:text-gray-600 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.04 3.5c.59 0 7.54.02 9.34.5a3.02 3.02 0 0 1 2.12 2.15C24 8.05 24 12 24 12v.04c0 .43-.03 4.03-.5 5.8A3.02 3.02 0 0 1 21.38 20c-1.76.48-8.45.5-9.3.51h-.17c-.85 0-7.54-.03-9.29-.5A3.02 3.02 0 0 1 .5 17.84c-.42-1.61-.49-4.7-.5-5.6v-.5c.01-.9.08-3.99.5-5.6a3.02 3.02 0 0 1 2.12-2.14c1.8-.49 8.75-.51 9.34-.51zM9.54 8.4v7.18L15.82 12 9.54 8.41z"></path>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Account Link -->
+            <ul class="flex justify-center mb-4">
+                <li>
+                    <a href="#account" class="flex items-center justify-center hover:text-gray-600 transition" aria-label="Account">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+
+    <!-- Slideshow Carousel -->
+    <div id="shopify-section-template--21123178135683__slideshow_NHQdaC" class="shopify-section">
+        <div class="slideshow-container-bro">
+            <div class="slideshow-carousel-bro">
+                <!-- Slide 1 -->
+                <div class="slideshow-slide-bro">
+                    <a href="/collections/all" class="banner-link-bro">
+                        <img src="https://indianvirasat.com/cdn/shop/files/2_05a7c57e-c66f-46db-a3eb-4753df303884.png" class="desktop-banner-bro" alt="Banner 1">
+                        <img src="https://indianvirasat.com/cdn/shop/files/mobile_banner2.webp" class="mobile-banner-bro" alt="Mobile Banner 1">
+                    </a>
+                </div>
+                <!-- Slide 2 -->
+                <div class="slideshow-slide-bro">
+                    <a href="/collections/all" class="banner-link-bro">
+                        <img src="https://indianvirasat.com/cdn/shop/files/3_d2869b22-9007-4ec1-bdc9-8b79ad718f85.png" class="desktop-banner-bro" alt="Banner 2">
+                        <img src="https://indianvirasat.com/cdn/shop/files/indian_virasat_2_98be69f1-3589-4301-9b6a-a59212c66633.webp" class="mobile-banner-bro" alt="Mobile Banner 2">
+                    </a>
+                </div>
+            </div>
+            <!-- Arrows -->
+            <button class="slideshow-arrow-bro prev-bro">‹</button>
+            <button class="slideshow-arrow-bro next-bro">›</button>
+        </div>
+        <style>
+            .slideshow-container-bro {
+                width: 100%;
+                position: relative;
+                overflow: hidden;
+            }
+            .slideshow-carousel-bro {
+                display: flex;
+                transition: transform 0.5s ease-in-out;
+            }
+            .slideshow-slide-bro {
+                min-width: 100%;
+            }
+            .desktop-banner-bro,
+            .mobile-banner-bro {
+                width: 100%;
+                display: none;
+            }
+            @media (min-width:768px) {
+                .desktop-banner-bro { 
+                    display: block; 
+                }
+            }
+            @media (max-width:767px) {
+                .mobile-banner-bro { 
+                    display: block; 
+                }
+            }
+            .slideshow-arrow-bro {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background: rgba(0,0,0,0.5);
+                color: white;
+                border: none;
+                padding: 8px 12px;
+                cursor: pointer;
+                border-radius: 50%;
+                z-index: 10;
+            }
+            .prev-bro { 
+                left: 10px; 
+            }
+            .next-bro { 
+                right: 10px; 
+            }
+        </style>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var carousel = document.querySelector('.slideshow-carousel-bro');
+                var slides = document.querySelectorAll('.slideshow-slide-bro');
+                var totalSlides = slides.length;
+                var currentIndex = 0;
+                var prevBtn = document.querySelector('.prev-bro');
+                var nextBtn = document.querySelector('.next-bro');
+
+                function updateCarousel() {
+                    carousel.style.transform = 'translateX(' + (-currentIndex * 100) + '%)';
+                }
+
+                prevBtn.addEventListener('click', function () {
+                    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                    updateCarousel();
+                });
+
+                nextBtn.addEventListener('click', function () {
+                    currentIndex = (currentIndex + 1) % totalSlides;
+                    updateCarousel();
+                });
+
+                setInterval(function () {
+                    currentIndex = (currentIndex + 1) % totalSlides;
+                    updateCarousel();
+                }, 5000);
+            });
+        </script>
+    </div>
+
+    <!-- Coupon Section -->
+    <section id="shopify-section-template--21123178135683__html_4hEJ7k" class="shopify-section">
+        <div id="html-section-template--21123178135683__html_4hEJ7k" class="html-section bg-body text-body border-top-0 border-bottom-0 border-body text-center pt-3 pb-4" style="--bs-bg-opacity: 100%;--bs-border-opacity: 100%;background-image: linear-gradient(180deg, rgba(var(--text-color-rgb), 0%), rgba(var(--text-color-rgb), 0));">
+            <div class="container mx-auto px-4 sm:px-6" style="max-width: 1200px;">
+                <div class="">
+                    <header class="section-header text-center mb-4 sm:mb-6"></header>
+                </div>
+                <div class="coupon-wrapper">
+                    <div style="text-align: center;">
+                        <img src="https://cdn.shopify.com/s/files/1/0347/5275/7891/files/indian_virast-phone_size_d03fee91-f6a7-4c2c-941e-52a117a71210.webp?v=1770016394" alt="Coupon" class="coupon-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .coupon-image {
+                width: 100%;
+                max-width: 800px;
+                height: auto;
+                border-radius: 8px;
+                display: inline-block;
+            }
+            
+            @media (max-width: 640px) {
+                .coupon-image {
+                    max-width: 100%;
+                    padding: 0 1rem;
+                }
+            }
+            
+            @media (min-width: 641px) and (max-width: 1024px) {
+                .coupon-image {
+                    max-width: 600px;
+                }
+            }
+            
+            @media (min-width: 1025px) and (max-width: 1440px) {
+                .coupon-image {
+                    max-width: 700px;
+                }
+            }
+            
+            @media (min-width: 1441px) {
+                .coupon-image {
+                    max-width: 800px;
+                }
+            }
+        </style>
+    </section>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="py-16 lg:py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">Featured Collections</h2>
+                <p class="text-gray-600">Explore our curated selection of ethnic wear</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="relative h-96 bg-cover bg-center group overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=800');">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-40 transition flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <h3 class="text-2xl font-bold mb-2">ETHNIC</h3>
+                            <a href="#" class="text-sm underline">SHOP NOW</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative h-96 bg-cover bg-center group overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800');">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-40 transition flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <h3 class="text-2xl font-bold mb-2">FUSION</h3>
+                            <a href="#" class="text-sm underline">SHOP NOW</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative h-96 bg-cover bg-center group overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800');">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 group-hover:bg-opacity-40 transition flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <h3 class="text-2xl font-bold mb-2">WESTERN</h3>
+                            <a href="#" class="text-sm underline">SHOP NOW</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals / Product Grid -->
+    <section id="new-arrivals" class="py-16 lg:py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">New Arrivals</h2>
+                <p class="text-gray-600">Fresh styles just for you</p>
+            </div>
+            
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banner -->
+    <section class="py-16 lg:py-24 bg-black text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl lg:text-5xl font-bold mb-4">Summer Sale</h2>
+            <p class="text-xl mb-8">Up to 50% Off on Selected Items</p>
+            <a href="#sale" class="inline-block text-white px-8 py-4 font-semibold transition" style="background-color: var(--bs-success);">SHOP SALE</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 lg:py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-bold mb-4">What Our Customers Say</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 shadow-lg">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Absolutely love the quality and design! The ethnic collection is stunning and the fit is perfect."</p>
+                    <p class="font-semibold" style="color: var(--jdgm-reviewer-name-color);">- Priya Sharma</p>
+                </div>
+                
+                <div class="bg-white p-8 shadow-lg">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Fast delivery and beautiful packaging. The fusion wear is exactly what I was looking for!"</p>
+                    <p class="font-semibold" style="color: var(--jdgm-reviewer-name-color);">- Ananya Reddy</p>
+                </div>
+                
+                <div class="bg-white p-8 shadow-lg">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                        <i class="fas fa-star" style="color: var(--jdgm-star-color);"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Excellent customer service and premium quality products. Highly recommended!"</p>
+                    <p class="font-semibold" style="color: var(--jdgm-reviewer-name-color);">- Meera Patel</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Features -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <i class="fas fa-shipping-fast text-4xl mb-4"></i>
+                    <h3 class="font-semibold mb-2">Free Shipping</h3>
+                    <p class="text-sm text-gray-600">On all orders across India</p>
+                </div>
+                <div>
+                    <i class="fas fa-undo text-4xl mb-4"></i>
+                    <h3 class="font-semibold mb-2">Easy Returns</h3>
+                    <p class="text-sm text-gray-600">7-day return policy</p>
+                </div>
+                <div>
+                    <i class="fas fa-lock text-4xl mb-4"></i>
+                    <h3 class="font-semibold mb-2">Secure Payment</h3>
+                    <p class="text-sm text-gray-600">100% secure transactions</p>
+                </div>
+                <div>
+                    <i class="fas fa-headset text-4xl mb-4"></i>
+                    <h3 class="font-semibold mb-2">24/7 Support</h3>
+                    <p class="text-sm text-gray-600">Dedicated customer service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">INDIAN VIRASAT</h3>
+                    <p class="text-gray-400 text-sm">Celebrating Indian heritage through timeless fashion. Quality, design, and tradition in every piece.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">SHOP</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Ethnic Wear</a></li>
+                        <li><a href="#" class="hover:text-white transition">Fusion Collection</a></li>
+                        <li><a href="#" class="hover:text-white transition">Western Wear</a></li>
+                        <li><a href="#" class="hover:text-white transition">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">CUSTOMER CARE</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Returns & Exchange</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                        <li><a href="#" class="hover:text-white transition">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">NEWSLETTER</h4>
+                    <p class="text-sm text-gray-400 mb-4">Subscribe to get special offers and updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 text-black">
+                        <button class="text-white px-6 py-2 font-semibold transition" style="background-color: var(--bs-success);">GO</button>
+                    </div>
+                    <div class="flex space-x-4 mt-6 text-xl">
+                        <a href="#" class="transition" style="color: var(--jdgm-primary-color);"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="transition" style="color: var(--jdgm-primary-color);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="transition" style="color: var(--jdgm-primary-color);"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="transition" style="color: var(--jdgm-primary-color);"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2026 Indian Virasat. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar fixed top-0 right-0 w-full sm:w-96 h-full bg-white shadow-2xl z-50 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center">
+            <h3 class="text-xl font-bold">Shopping Cart</h3>
+            <button id="closeCart" class="text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+            <p class="text-gray-500 text-center">Your cart is empty</p>
+        </div>
+        
+        <div class="p-6 border-t">
+            <div class="flex justify-between mb-4 text-lg font-semibold">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="w-full text-white py-3 font-semibold transition" style="background-color: var(--bs-success);">CHECKOUT</button>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Embroidered Anarkali Suit",
+                price: 3499,
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400"
+            },
+            {
+                id: 2,
+                name: "Designer Saree",
+                price: 4999,
+                image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400"
+            },
+            {
+                id: 3,
+                name: "Silk Lehenga Choli",
+                price: 6999,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400"
+            },
+            {
+                id: 4,
+                name: "Palazzo Suit Set",
+                price: 2999,
+                image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400"
+            },
+            {
+                id: 5,
+                name: "Bandhani Dupatta",
+                price: 1499,
+                image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400"
+            },
+            {
+                id: 6,
+                name: "Fusion Kurta",
+                price: 2499,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400"
+            },
+            {
+                id: 7,
+                name: "Chanderi Suit",
+                price: 3999,
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400"
+            },
+            {
+                id: 8,
+                name: "Banarasi Saree",
+                price: 5499,
+                image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400",
+                hoverImage: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400"
+            }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // Render Products
+        function renderProducts() {
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = products.map(product => `
+                <div class="product-card bg-white overflow-hidden">
+                    <div class="product-image-wrapper relative aspect-[3/4]">
+                        <img src="${product.image}" alt="${product.name}" class="product-image w-full h-full object-cover">
+                        <img src="${product.hoverImage}" alt="${product.name}" class="product-image-hover w-full h-full object-cover">
+                        <button onclick="addToCart(${product.id})" class="add-to-cart-btn absolute bottom-4 left-4 right-4 text-white py-3 font-semibold transition" style="background-color: var(--bs-success);">
+                            ADD TO CART
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">${product.name}</h3>
+                        <p class="text-lg font-bold">₹${product.price.toLocaleString()}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCart();
+            openCart();
+        }
+
+        // Update Cart
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartCountMobile = document.getElementById('cartCountMobile');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            if (cartCountMobile) {
+                cartCountMobile.textContent = totalItems;
+            }
+            cartTotal.textContent = `₹${totalPrice.toLocaleString()}`;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Your cart is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 mb-4 pb-4 border-b">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover">
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-sm mb-1">${item.name}</h4>
+                            <p class="text-sm text-gray-600">₹${item.price.toLocaleString()}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 border flex items-center justify-center">-</button>
+                                <span class="text-sm">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 border flex items-center justify-center">+</button>
+                                <button onclick="removeFromCart(${item.id})" class="ml-auto text-red-500 text-sm">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('overlay');
+        const ethnicSetsToggle = document.getElementById('ethnicSetsToggle');
+        const ethnicSetsMenu = document.getElementById('ethnicSetsMenu');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeMobileMenuFunc() {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+        
+        // Ethnic Sets Dropdown Toggle
+        if (ethnicSetsToggle) {
+            ethnicSetsToggle.addEventListener('click', function() {
+                ethnicSetsMenu.classList.toggle('hidden');
+            });
+        }
+        
+        overlay.addEventListener('click', () => {
+            closeMobileMenuFunc();
+            closeCart();
+        });
+
+        // Cart Sidebar Toggle
+        const cartBtn = document.getElementById('cartBtn');
+        const cartBtnMobile = document.getElementById('cartBtnMobile');
+        const closeCartBtn = document.getElementById('closeCart');
+        const cartSidebar = document.getElementById('cartSidebar');
+
+        function openCart() {
+            cartSidebar.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeCart() {
+            cartSidebar.classList.remove('active');
+            if (!mobileMenu.classList.contains('active')) {
+                overlay.classList.remove('active');
+            }
+        }
+
+        cartBtn.addEventListener('click', openCart);
+        if (cartBtnMobile) {
+            cartBtnMobile.addEventListener('click', openCart);
+        }
+        closeCartBtn.addEventListener('click', closeCart);
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    closeMobileMenuFunc();
+                }
+            });
+        });
+
+        // Initialize
+        renderProducts();
+
+        // Header Hide on Scroll
+        let lastScrollTop = 0;
+        const navbar = document.getElementById('navbar-wrapper');
+        
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down
+                navbar.style.transform = 'translateY(-100%)';
+                navbar.style.transition = 'transform 0.3s ease-in-out';
+            } else {
+                // Scrolling up
+                navbar.style.transform = 'translateY(0)';
+                navbar.style.transition = 'transform 0.3s ease-in-out';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>
