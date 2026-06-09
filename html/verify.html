@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify - Indian Virasat</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Montserrat, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top bar */
+        .verify-topbar-iv {
+            background: #1a1a1a;
+            height: 6px;
+            width: 100%;
+        }
+
+        /* Header */
+        .verify-header-iv {
+            background: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .verify-header-iv img {
+            height: 48px;
+            width: auto;
+            opacity: 0.85;
+        }
+
+        /* Main */
+        .verify-main-iv {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .verify-box-iv {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .verify-title-iv {
+            font-size: 20px;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 6px;
+        }
+
+        .verify-sent-iv {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 28px;
+        }
+
+        .verify-sent-iv a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .verify-sent-iv a:hover { text-decoration: underline; }
+
+        /* OTP inputs */
+        .verify-otp-wrap-iv {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .verify-otp-input-iv {
+            width: 52px;
+            height: 60px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fff;
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            color: #111;
+            outline: none;
+            font-family: Montserrat, sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            caret-color: #e96894;
+        }
+
+        .verify-otp-input-iv:focus {
+            border-color: #e96894;
+            box-shadow: 0 0 0 3px rgba(233,104,148,0.12);
+        }
+
+        .verify-terms-iv {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 0;
+        }
+
+        .verify-terms-iv a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        .verify-terms-iv a:hover { text-decoration: underline; }
+
+        /* Footer */
+        .verify-footer-iv {
+            padding: 24px;
+            text-align: center;
+        }
+        .verify-footer-iv a {
+            font-size: 12px;
+            color: #888;
+            text-decoration: none;
+        }
+        .verify-footer-iv a:hover { color: #e96894; }
+    </style>
+</head>
+<body>
+
+    <!-- Header with logo -->
+    <header class="verify-header-iv">
+        <img src="https://indianvirasat.com/cdn/shop/files/logo_393_da886e95-4594-4a48-9e39-bb36fb6fa1be.png?height=136&v=1762570639" alt="Indian Virasat">
+    </header>
+
+    <!-- Main -->
+    <main class="verify-main-iv">
+        <div class="verify-box-iv">
+
+            <h1 class="verify-title-iv">Enter code</h1>
+            <p class="verify-sent-iv">
+                Sent to 730kaardas@gmail.com &nbsp;
+                <a href="index.html">Change</a>
+            </p>
+
+            <!-- OTP Boxes -->
+            <div class="verify-otp-wrap-iv">
+                <input type="text" maxlength="1" class="verify-otp-input-iv" id="otp1" oninput="otpMove(this, 'otp2')" onkeydown="otpBack(event, this, '')">
+                <input type="text" maxlength="1" class="verify-otp-input-iv" id="otp2" oninput="otpMove(this, 'otp3')" onkeydown="otpBack(event, this, 'otp1')">
+                <input type="text" maxlength="1" class="verify-otp-input-iv" id="otp3" oninput="otpMove(this, 'otp4')" onkeydown="otpBack(event, this, 'otp2')">
+                <input type="text" maxlength="1" class="verify-otp-input-iv" id="otp4" oninput="otpMove(this, 'otp5')" onkeydown="otpBack(event, this, 'otp3')">
+                <input type="text" maxlength="1" class="verify-otp-input-iv" id="otp5" oninput="otpMove(this, 'otp6')" onkeydown="otpBack(event, this, 'otp4')">
+                <input type="text" maxlength="1" class="verify-otp-input-iv" id="otp6" oninput="otpMove(this, '')" onkeydown="otpBack(event, this, 'otp5')">
+            </div>
+
+            <p class="verify-terms-iv">
+                By continuing, you agree to our <a href="terms.html">Terms of service</a>
+            </p>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="verify-footer-iv">
+        <a href="privacy-policy.html">Privacy policy</a>
+    </footer>
+
+    <script>
+        // Auto move to next input
+        function otpMove(current, nextId) {
+            if (current.value.length === 1) {
+                current.value = current.value.replace(/[^0-9]/g, '');
+                if (nextId) {
+                    document.getElementById(nextId).focus();
+                }
+            }
+        }
+
+        // Backspace goes to previous
+        function otpBack(e, current, prevId) {
+            if (e.key === 'Backspace' && current.value === '' && prevId) {
+                document.getElementById(prevId).focus();
+            }
+        }
+
+        // Focus first input on load
+        window.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('otp1').focus();
+        });
+
+        // Paste support
+        document.querySelector('.verify-otp-wrap-iv').addEventListener('paste', function(e) {
+            e.preventDefault();
+            var data = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+            var inputs = document.querySelectorAll('.verify-otp-input-iv');
+            data.split('').forEach(function(char, i) {
+                if (inputs[i]) inputs[i].value = char;
+            });
+            if (inputs[data.length - 1]) inputs[data.length - 1].focus();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Indian Virasat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bs-success: #e96894;
+            --link-color: #2a6cdf;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Montserrat, sans-serif;
+            color: #1f2937;
+            background: #f6f6f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ====== Account Header ====== */
+        .acct-header-iv {
+            background: #fff;
+            border-bottom: 1px solid #ececec;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .acct-header-inner-iv {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .acct-logo-iv {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .acct-logo-iv img {
+            height: 56px;
+            width: auto;
+        }
+        .acct-logo-text-iv {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: #555;
+            text-transform: uppercase;
+        }
+        .acct-nav-iv {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+        .acct-nav-iv a {
+            font-size: 13px;
+            color: #1f2937;
+            text-decoration: none;
+            padding: 6px 2px;
+            position: relative;
+            transition: color 0.15s;
+        }
+        .acct-nav-iv a:hover { color: #000; }
+        .acct-nav-iv a.active {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-weight: 500;
+        }
+        .acct-header-icon-iv {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #d1d5db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            color: #6b7280;
+            cursor: pointer;
+        }
+        .acct-mobile-toggle-iv {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            color: #1f2937;
+        }
+
+        @media (max-width: 768px) {
+            .acct-nav-iv { display: none; }
+            .acct-mobile-toggle-iv { display: inline-flex; }
+            .acct-logo-text-iv { display: none; }
+        }
+
+        /* ====== Mobile menu drawer ====== */
+        .acct-mobile-menu-iv {
+            position: fixed;
+            top: 0; left: 0;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 60;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .acct-mobile-menu-iv.active { transform: translateX(0); }
+        .acct-mobile-menu-iv .close-iv {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+        .acct-mobile-menu-iv ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .acct-mobile-menu-iv ul a {
+            display: block;
+            padding: 10px 4px;
+            font-size: 14px;
+            color: #1f2937;
+            text-decoration: none;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        .overlay-iv {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 55;
+        }
+        .overlay-iv.active { opacity: 1; pointer-events: all; }
+
+        /* ====== Page Wrapper ====== */
+        .profile-wrap-iv {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 24px 48px;
+            width: 100%;
+            flex: 1;
+        }
+        .profile-title-iv {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 18px;
+            letter-spacing: 0.01em;
+        }
+
+        /* ====== Cards ====== */
+        .profile-card-iv {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.04);
+            padding: 22px 26px;
+            margin-bottom: 16px;
+        }
+
+        .pcard-row-iv {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .pcard-label-iv {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 400;
+        }
+        .pcard-edit-iv {
+            background: none;
+            border: none;
+            color: var(--link-color);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            padding: 2px;
+        }
+        .pcard-edit-iv:hover { color: #1d4fb8; }
+        .pcard-value-iv {
+            font-size: 14px;
+            color: #111827;
+            margin: 0;
+            line-height: 1.5;
+        }
+        .pcard-block-iv { margin-bottom: 14px; }
+        .pcard-block-iv:last-child { margin-bottom: 0; }
+        .pcard-block-iv .pcard-label-iv { display: block; margin-bottom: 4px; }
+
+        /* Addresses card */
+        .addr-head-iv {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .addr-head-iv h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1f2937;
+            text-transform: none;
+            letter-spacing: 0;
+            margin: 0;
+        }
+        .addr-add-iv {
+            font-size: 13px;
+            color: var(--link-color);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px 6px;
+        }
+        .addr-add-iv:hover { color: #1d4fb8; }
+        .addr-empty-iv {
+            background: #f1f3f5;
+            border-radius: 6px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #4b5563;
+            font-size: 13px;
+        }
+        .addr-empty-iv svg {
+            flex-shrink: 0;
+            color: #9ca3af;
+        }
+
+        /* Action buttons */
+        .profile-actions-iv {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .btn-outline-iv {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: #1f2937;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .btn-outline-iv:hover { background: #f9fafb; border-color: #9ca3af; }
+        .btn-link-iv {
+            background: none;
+            border: none;
+            color: var(--link-color);
+            font-size: 13px;
+            cursor: pointer;
+            padding: 8px 12px;
+            font-family: inherit;
+        }
+        .btn-link-iv:hover { color: #1d4fb8; text-decoration: underline; }
+
+        /* ====== Footer ====== */
+        .acct-footer-iv {
+            border-top: 1px solid #e5e7eb;
+            background: #f6f6f7;
+            padding: 18px 20px;
+        }
+        .acct-footer-inner-iv {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        .acct-footer-inner-iv a {
+            font-size: 12px;
+            color: var(--link-color);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .acct-footer-inner-iv a:hover { color: #1d4fb8; }
+
+        /* ====== Modal (edit name) ====== */
+        .modal-iv {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .modal-iv.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-box-iv {
+            background: #fff;
+            border-radius: 10px;
+            padding: 22px 24px;
+            width: 100%;
+            max-width: 420px;
+            transform: translateY(16px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s ease;
+        }
+        .modal-iv.active .modal-box-iv {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .modal-box-iv h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            text-transform: none;
+            letter-spacing: 0;
+            color: #111827;
+        }
+        .modal-box-iv label {
+            display: block;
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+        .modal-box-iv input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+            margin-bottom: 16px;
+        }
+        .modal-box-iv input:focus { border-color: var(--link-color); }
+        .modal-actions-iv {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+        .btn-primary-iv {
+            background: #111827;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary-iv:hover { background: #000; }
+
+        @media (max-width: 600px) {
+            .profile-card-iv { padding: 18px 18px; }
+            .profile-title-iv { font-size: 20px; }
+            .acct-header-inner-iv { padding: 12px 16px; }
+        }
+
+        /* ====== Address Modal (Shopify-style) ====== */
+        .addr-modal-box-iv {
+            max-width: 720px;
+            padding: 24px 28px 22px;
+        }
+        .addr-modal-head-iv {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        .addr-modal-head-iv h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1f2937;
+            text-transform: none;
+            letter-spacing: 0;
+            margin: 0;
+        }
+        .addr-modal-close-iv {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 4px;
+            display: inline-flex;
+        }
+        .addr-modal-close-iv:hover { color: #111827; }
+
+        .addr-form-iv {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .addr-row-iv {
+            display: grid;
+            gap: 10px;
+        }
+        .addr-row-2-iv { grid-template-columns: 1fr 1fr; }
+        .addr-row-3-iv { grid-template-columns: 1fr 1fr 1fr; }
+
+        /* Plain field */
+        .field-iv {
+            position: relative;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #fff;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            height: 48px;
+            display: flex;
+            align-items: center;
+        }
+        .field-iv:focus-within {
+            border-color: #111827;
+            box-shadow: 0 0 0 1px #111827;
+        }
+        .field-iv input,
+        .field-iv select {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            color: #111827;
+            padding: 0 12px;
+            line-height: 1.2;
+            appearance: none;
+            -webkit-appearance: none;
+            border-radius: 8px;
+            height: 100%;
+            box-sizing: border-box;
+            margin: 0;
+        }
+        .field-iv input::placeholder {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+        .field-iv label {
+            display: none;
+        }
+
+        /* Select-specific: floating label only when a value is selected */
+        .field-iv.is-select {
+            height: 48px;
+            display: block;
+        }
+        .field-iv.is-select label {
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            font-size: 13px;
+            color: #9ca3af;
+            pointer-events: none;
+            margin: 0;
+            line-height: 1;
+            transform: translateY(-50%);
+            transition: top 0.18s ease, font-size 0.18s ease, color 0.18s ease, transform 0.18s ease;
+            background: transparent;
+        }
+        .field-iv.is-select.has-value {
+            height: 56px;
+        }
+        .field-iv.is-select.has-value label {
+            top: 8px;
+            transform: translateY(0);
+            font-size: 11px;
+            color: #6b7280;
+        }
+        .field-iv.is-select select {
+            height: 100%;
+            padding: 0 32px 0 12px;
+            color: #111827;
+        }
+        .field-iv.is-select:not(.has-value) select {
+            color: transparent;
+        }
+        .field-iv.is-select:not(.has-value) select option {
+            color: #111827;
+        }
+        .field-iv.is-select.has-value select {
+            padding: 22px 32px 6px 12px;
+            color: #111827;
+        }
+        .field-iv.is-select::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid #6b7280;
+            border-bottom: 2px solid #6b7280;
+            transform: translateY(-70%) rotate(45deg);
+            pointer-events: none;
+        }
+
+        /* Phone field with flag */
+        .field-phone-iv {
+            display: flex;
+            align-items: stretch;
+        }
+        .field-phone-iv .field-iv {
+            flex: 1;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: none;
+        }
+        .field-phone-iv .phone-flag-iv {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #d1d5db;
+            border-left: 1px solid #e5e7eb;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+            padding: 0 12px;
+            background: #fff;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .field-phone-iv .phone-flag-iv .flag-iv {
+            width: 22px;
+            height: 16px;
+            border-radius: 2px;
+            overflow: hidden;
+            display: inline-block;
+            background-image: linear-gradient(to bottom,
+                #ff9933 0%, #ff9933 33.3%,
+                #ffffff 33.3%, #ffffff 66.6%,
+                #138808 66.6%, #138808 100%);
+            position: relative;
+        }
+        .field-phone-iv .phone-flag-iv .flag-iv::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            border: 1px solid #000080;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            background: transparent;
+        }
+
+        /* Default checkbox */
+        .addr-default-iv {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #374151;
+            cursor: pointer;
+            padding: 4px 0;
+        }
+        .addr-default-iv input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #111827;
+        }
+
+        /* Footer of address modal */
+        .addr-modal-foot-iv {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .addr-cancel-iv {
+            background: none;
+            border: none;
+            color: var(--link-color);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 4px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-family: inherit;
+        }
+        .addr-save-iv {
+            background: #f3f4f6;
+            color: #9ca3af;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 10px 22px;
+            font-size: 14px;
+            cursor: not-allowed;
+            font-family: inherit;
+            transition: background 0.15s, color 0.15s;
+        }
+        .addr-save-iv.is-active {
+            background: #111827;
+            color: #fff;
+            border-color: #111827;
+            cursor: pointer;
+        }
+        .addr-save-iv.is-active:hover { background: #000; }
+
+        @media (max-width: 640px) {
+            .addr-modal-box-iv { padding: 20px 18px 18px; }
+            .addr-row-2-iv,
+            .addr-row-3-iv { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="acct-header-iv">
+        <div class="acct-header-inner-iv">
+            <!-- Mobile menu toggle -->
+            <button class="acct-mobile-toggle-iv" id="mobileToggle" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Logo -->
+            <a href="index.html" class="acct-logo-iv">
+                <img src="https://indianvirasat.com/cdn/shop/files/logo_393_da886e95-4594-4a48-9e39-bb36fb6fa1be.png?height=136&v=1762570639" alt="Indian Virasat">
+            </a>
+
+            <!-- Navigation -->
+            <ul class="acct-nav-iv">
+                <li><a href="#orders">Orders</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="blog.html">Blogs</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+
+            <!-- Account icon -->
+            <button class="acct-header-icon-iv" aria-label="Account">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="acct-mobile-menu-iv" id="mobileMenu">
+        <button class="close-iv" id="closeMobile" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="#orders">Orders</a></li>
+            <li><a href="search.html">Search</a></li>
+            <li><a href="blog.html">Blogs</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+    <div class="overlay-iv" id="overlay"></div>
+
+    <!-- Profile Page -->
+    <main class="profile-wrap-iv">
+        <h1 class="profile-title-iv">Profile</h1>
+
+        <!-- Name + Email Card -->
+        <div class="profile-card-iv">
+            <div class="pcard-block-iv">
+                <div class="pcard-row-iv">
+                    <span class="pcard-label-iv">Name</span>
+                    <button class="pcard-edit-iv" id="editNameBtn" aria-label="Edit name">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p class="pcard-value-iv" id="nameValue"></p>
+            </div>
+
+            <div class="pcard-block-iv">
+                <span class="pcard-label-iv" style="display:block; margin-bottom:4px;">Email</span>
+                <p class="pcard-value-iv">733kajalcfas@gmail.com</p>
+            </div>
+        </div>
+
+        <!-- Addresses Card -->
+        <div class="profile-card-iv">
+            <div class="addr-head-iv">
+                <h3>Addresses</h3>
+                <button class="addr-add-iv" id="addAddressBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add
+                </button>
+            </div>
+            <div class="addr-empty-iv">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>No addresses added</span>
+            </div>
+        </div>
+
+        <!-- Sign out actions -->
+        <div class="profile-actions-iv">
+            <button class="btn-outline-iv" onclick="signOut()">Sign out</button>
+            <button class="btn-link-iv" onclick="signOutAll()">Sign out of all devices</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="acct-footer-iv">
+        <div class="acct-footer-inner-iv">
+            <a href="refund-policy.html">Refund policy</a>
+            <a href="privacy-policy.html">Privacy policy</a>
+            <a href="terms.html">Terms of service</a>
+        </div>
+    </footer>
+
+    <!-- Edit Name Modal -->
+    <div class="modal-iv" id="nameModal">
+        <div class="modal-box-iv">
+            <h3>Edit name</h3>
+            <label for="nameInput">Name</label>
+            <input type="text" id="nameInput" placeholder="Enter your name">
+            <div class="modal-actions-iv">
+                <button class="btn-outline-iv" onclick="closeNameModal()">Cancel</button>
+                <button class="btn-primary-iv" onclick="saveName()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Address Modal -->
+    <div class="modal-iv" id="addressModal">
+        <div class="modal-box-iv addr-modal-box-iv" role="dialog" aria-labelledby="addrModalTitle">
+            <div class="addr-modal-head-iv">
+                <h3 id="addrModalTitle">Add address</h3>
+                <button class="addr-modal-close-iv" id="closeAddressModal" aria-label="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form class="addr-form-iv" id="addressForm" onsubmit="return saveAddress(event)">
+                <!-- Country -->
+                <div class="field-iv is-select">
+                    <label>Country/region</label>
+                    <select id="addrCountry" aria-label="Country/region">
+                        <option value="" disabled selected></option>
+                        <option>India</option>
+                        <option>United States</option>
+                        <option>United Kingdom</option>
+                        <option>Canada</option>
+                        <option>Australia</option>
+                    </select>
+                </div>
+
+                <!-- First/Last Name -->
+                <div class="addr-row-iv addr-row-2-iv">
+                    <div class="field-iv">
+                        <input type="text" id="addrFirst" placeholder="First name">
+                    </div>
+                    <div class="field-iv">
+                        <input type="text" id="addrLast" placeholder="Last name">
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="field-iv">
+                    <input type="text" id="addrLine1" placeholder="Address">
+                </div>
+
+                <!-- Apartment -->
+                <div class="field-iv">
+                    <input type="text" id="addrLine2" placeholder="Apartment, suite, etc (optional)">
+                </div>
+
+                <!-- City / State / PIN -->
+                <div class="addr-row-iv addr-row-3-iv">
+                    <div class="field-iv">
+                        <input type="text" id="addrCity" placeholder="City">
+                    </div>
+                    <div class="field-iv is-select">
+                        <label>State</label>
+                        <select id="addrState" aria-label="State">
+                            <option value="" disabled selected></option>
+                            <option>Andaman and Nicobar Islands</option>
+                            <option>Andhra Pradesh</option>
+                            <option>Arunachal Pradesh</option>
+                            <option>Assam</option>
+                            <option>Bihar</option>
+                            <option>Chandigarh</option>
+                            <option>Chhattisgarh</option>
+                            <option>Delhi</option>
+                            <option>Goa</option>
+                            <option>Gujarat</option>
+                            <option>Haryana</option>
+                            <option>Himachal Pradesh</option>
+                            <option>Jammu and Kashmir</option>
+                            <option>Jharkhand</option>
+                            <option>Karnataka</option>
+                            <option>Kerala</option>
+                            <option>Madhya Pradesh</option>
+                            <option>Maharashtra</option>
+                            <option>Manipur</option>
+                            <option>Meghalaya</option>
+                            <option>Mizoram</option>
+                            <option>Nagaland</option>
+                            <option>Odisha</option>
+                            <option>Puducherry</option>
+                            <option>Punjab</option>
+                            <option>Rajasthan</option>
+                            <option>Sikkim</option>
+                            <option>Tamil Nadu</option>
+                            <option>Telangana</option>
+                            <option>Tripura</option>
+                            <option>Uttar Pradesh</option>
+                            <option>Uttarakhand</option>
+                            <option>West Bengal</option>
+                        </select>
+                    </div>
+                    <div class="field-iv">
+                        <input type="text" id="addrPin" placeholder="PIN code" inputmode="numeric" maxlength="6">
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="field-phone-iv">
+                    <div class="field-iv">
+                        <input type="tel" id="addrPhone" value="+91" placeholder="Phone">
+                    </div>
+                    <div class="phone-flag-iv" aria-label="Country code">
+                        <span class="flag-iv"></span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 10l5 5 5-5z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Default checkbox -->
+                <label class="addr-default-iv">
+                    <input type="checkbox" id="addrDefault">
+                    <span>This is my default address</span>
+                </label>
+
+                <!-- Footer -->
+                <div class="addr-modal-foot-iv">
+                    <button type="button" class="addr-cancel-iv" id="cancelAddress">Cancel</button>
+                    <button type="submit" class="addr-save-iv" id="saveAddress" disabled>Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu
+        var mobileToggle = document.getElementById('mobileToggle');
+        var closeMobile = document.getElementById('closeMobile');
+        var mobileMenu = document.getElementById('mobileMenu');
+        var overlay = document.getElementById('overlay');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', function() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+            });
+        }
+        function hideMobile() {
+            mobileMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+        closeMobile.addEventListener('click', hideMobile);
+        overlay.addEventListener('click', hideMobile);
+
+        // Edit Name modal
+        var nameModal = document.getElementById('nameModal');
+        var nameInput = document.getElementById('nameInput');
+        var nameValue = document.getElementById('nameValue');
+
+        document.getElementById('editNameBtn').addEventListener('click', function() {
+            nameInput.value = nameValue.textContent.trim();
+            nameModal.classList.add('active');
+            setTimeout(function() { nameInput.focus(); }, 50);
+        });
+        function closeNameModal() {
+            nameModal.classList.remove('active');
+        }
+        function saveName() {
+            nameValue.textContent = nameInput.value.trim();
+            closeNameModal();
+        }
+        nameModal.addEventListener('click', function(e) {
+            if (e.target === nameModal) closeNameModal();
+        });
+
+        // Add address
+        var addressModal = document.getElementById('addressModal');
+        var addrForm = document.getElementById('addressForm');
+        var saveAddrBtn = document.getElementById('saveAddress');
+        var requiredFields = ['addrFirst', 'addrLast', 'addrLine1', 'addrCity', 'addrState', 'addrPin', 'addrCountry'];
+
+        function openAddressModal() {
+            addressModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(function() {
+                var first = document.getElementById('addrFirst');
+                if (first) first.focus();
+            }, 80);
+        }
+        function closeAddressModal() {
+            addressModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('addAddressBtn').addEventListener('click', openAddressModal);
+        document.getElementById('closeAddressModal').addEventListener('click', closeAddressModal);
+        document.getElementById('cancelAddress').addEventListener('click', closeAddressModal);
+        addressModal.addEventListener('click', function(e) {
+            if (e.target === addressModal) closeAddressModal();
+        });
+
+        // Enable Save button only when required fields are filled
+        function checkAddrForm() {
+            var allFilled = requiredFields.every(function(id) {
+                var el = document.getElementById(id);
+                return el && el.value && el.value.trim().length > 0;
+            });
+            if (allFilled) saveAddrBtn.classList.add('is-active');
+            else saveAddrBtn.classList.remove('is-active');
+            saveAddrBtn.disabled = !allFilled;
+        }
+        requiredFields.forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', checkAddrForm);
+                el.addEventListener('change', checkAddrForm);
+            }
+        });
+        checkAddrForm();
+
+        // Mark fields with value (for floating-label state)
+        document.querySelectorAll('.field-iv input').forEach(function(input) {
+            function updateState() {
+                if (input.value && input.value.trim().length > 0) {
+                    input.parentElement.classList.add('has-value');
+                } else {
+                    input.parentElement.classList.remove('has-value');
+                }
+            }
+            input.addEventListener('input', updateState);
+            updateState();
+        });
+
+        // Mark select fields with value (for floating-label state)
+        document.querySelectorAll('.field-iv.is-select select').forEach(function(select) {
+            function updateSelectState() {
+                if (select.value && select.value.trim().length > 0) {
+                    select.parentElement.classList.add('has-value');
+                } else {
+                    select.parentElement.classList.remove('has-value');
+                }
+            }
+            select.addEventListener('change', updateSelectState);
+            updateSelectState();
+        });
+
+        function saveAddress(e) {
+            e.preventDefault();
+            if (saveAddrBtn.disabled) return false;
+            // Save logic placeholder
+            closeAddressModal();
+            return false;
+        }
+
+        // ESC closes any open modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (addressModal.classList.contains('active')) closeAddressModal();
+                if (nameModal.classList.contains('active')) closeNameModal();
+            }
+        });
+
+        // Sign out
+        function signOut() {
+            if (confirm('Are you sure you want to sign out?')) {
+                window.location.href = 'index.html';
+            }
+        }
+        function signOutAll() {
+            if (confirm('Sign out of all devices?')) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

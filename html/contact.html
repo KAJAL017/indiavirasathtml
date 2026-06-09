@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Indian Virasat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Montserrat, sans-serif; color: #171717; background: #fff; }
+        #navbar-wrapper { background: #fff; transition: transform 0.3s ease-in-out; }
+        .nav-link { display: block; padding: 0.5rem 1rem; font-size: 1rem; font-weight: 400; color: #000 !important; text-decoration: none !important; white-space: nowrap; }
+        .dropdown-menu { position: absolute; z-index: 1000; min-width: 10rem; padding: 0.5rem 0; background: #fff; border: 1px solid rgba(0,0,0,.15); border-radius: 0.25rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,.175); }
+        .dropdown-item { display: block; width: 100%; padding: 0.5rem 1rem; color: #212529; text-decoration: none; }
+        .dropdown-item:hover { background: #f8f9fa; }
+        .nav { display: flex; flex-wrap: nowrap; list-style: none; }
+        .nav-item { position: relative; }
+        @media (min-width: 992px) { .navbar .dropdown:hover > .dropdown-menu { display: block; } .navbar .dropdown-menu { display: none; } }
+        .dropdown-toggle::after { display: inline-block; margin-left: 0.4em; vertical-align: 0.15em; content: ""; border-top: 0.35em solid; border-right: 0.35em solid transparent; border-bottom: 0; border-left: 0.35em solid transparent; }
+        .mobile-menu { transform: translateX(-100%); transition: transform 0.3s ease; }
+        .mobile-menu.active { transform: translateX(0); }
+        .overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .overlay.active { opacity: 1; pointer-events: all; }
+        .marquee-container { display: flex; overflow: hidden; user-select: none; }
+        .marquee-content { display: flex; animation: marquee 30s linear infinite; white-space: nowrap; }
+        .marquee-item { padding: 0 2rem; display: inline-block; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="text-white py-3 text-sm font-medium overflow-hidden" style="background-color: rgb(183, 110, 121);">
+        <div class="marquee-container"><div class="marquee-content">
+            <span class="marquee-item">|| 80% Off For Your First Orders, Use Code "FIRST80" ||</span>
+            <span class="marquee-item">|| Get ₹100 Off+ On All The Prepaid Orders ||</span>
+            <span class="marquee-item">|| COD Available ||</span>
+            <span class="marquee-item">|| Free Shipping In INDIA ||</span>
+            <span class="marquee-item">|| 80% Off For Your First Orders, Use Code "FIRST80" ||</span>
+            <span class="marquee-item">|| Get ₹100 Off+ On All The Prepaid Orders ||</span>
+            <span class="marquee-item">|| COD Available ||</span>
+            <span class="marquee-item">|| Free Shipping In INDIA ||</span>
+        </div></div>
+    </div>
+    <!-- Header -->
+    <header id="navbar-wrapper" class="bg-white shadow-sm sticky top-0 z-40">
+        <nav class="navbar container mx-auto px-6 py-4 hidden lg:block" style="max-width:1450px;">
+            <div class="flex items-center justify-between">
+                <div style="width:25%;"><a href="index.html"><img src="https://indianvirasat.com/cdn/shop/files/logo_393_da886e95-4594-4a48-9e39-bb36fb6fa1be.png?height=136&v=1762570639" alt="Indian Virasat" class="h-14 lg:h-16"></a></div>
+                <ul class="nav" style="width:50%; display:flex; justify-content:center;">
+                    <li class="nav-item"><a class="nav-link" href="/collections/new-arrivals">NEW ARRIVALS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/collections/all">ALL</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/collections/ethnic-dress-1">ETHNIC DRESS</a></li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button">ETHNIC SETS</a>
+                        <ul class="dropdown-menu"><li><a class="dropdown-item" href="/collections/suit-sets">SUIT & SETS</a></li><li><a class="dropdown-item" href="/collections/sharara-set">SHARARA SET</a></li></ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/collections/western-wear-1">WESTERN</a></li>
+                    <li class="nav-item"><a class="nav-link" href="wholesale.html">WHOLESALE</a></li>
+                </ul>
+                <div class="flex items-center justify-end space-x-4" style="width:25%;">
+                    <button aria-label="Account"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+                    <button aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                    <button class="relative" aria-label="Cart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="20.5" r="1"></circle><circle cx="18" cy="20.5" r="1"></circle><path d="M2.5 2.5h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6l1.6-8.4H7.1"></path></svg><span class="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span></button>
+                </div>
+            </div>
+        </nav>
+        <nav class="navbar container mx-auto px-6 py-3 lg:hidden">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center space-x-2"><button id="mobileMenuBtn"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button></div>
+                <div class="flex-1 flex justify-center"><a href="index.html"><img src="https://indianvirasat.com/cdn/shop/files/logo_393_da886e95-4594-4a48-9e39-bb36fb6fa1be.png?height=176&v=1762570639" alt="Indian Virasat" class="h-12"></a></div>
+                <div class="flex items-center space-x-2"><button class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="20.5" r="1"></circle><circle cx="18" cy="20.5" r="1"></circle><path d="M2.5 2.5h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6l1.6-8.4H7.1"></path></svg></button></div>
+            </div>
+        </nav>
+    </header>
+    <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white shadow-2xl z-[60] overflow-y-auto">
+        <div class="p-6"><button id="closeMobileMenu" class="text-2xl mb-8"><i class="fas fa-times"></i></button>
+            <ul class="space-y-4 text-sm font-medium">
+                <li><a href="/collections/new-arrivals" class="block py-2">NEW ARRIVALS</a></li>
+                <li><a href="/collections/all" class="block py-2">ALL</a></li>
+                <li><a href="/collections/ethnic-dress-1" class="block py-2">ETHNIC DRESS</a></li>
+                <li><a href="/collections/suit-sets" class="block py-2">SUIT & SETS</a></li>
+                <li><a href="/collections/sharara-set" class="block py-2">SHARARA SET</a></li>
+                <li><a href="/collections/western-wear-1" class="block py-2">WESTERN</a></li>
+                <li><a href="wholesale.html" class="block py-2">WHOLESALE</a></li>
+            </ul>
+        </div>
+    </div>
+    <div id="overlay" class="overlay fixed inset-0 bg-black bg-opacity-50 z-50"></div>
+
+    <!-- Main -->
+    <main class="contact-main-iv">
+        <div class="contact-wrap-iv">
+
+            <div class="contact-layout-iv">
+
+                <!-- Left: Info -->
+                <div class="contact-info-iv">
+
+                    <div class="contact-info-item-iv">
+                        <div class="contact-info-icon-iv">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e96894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div>
+                            <p class="contact-info-label-iv">Address</p>
+                            <p class="contact-info-value-iv">FINZAROUND TECHNOLOGY PRIVATE LIMITED<br>J-609, RIICO Industrial Area, Sitapura,<br>Jaipur, Rajasthan - 302022</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item-iv">
+                        <div class="contact-info-icon-iv">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e96894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div>
+                            <p class="contact-info-label-iv">Email</p>
+                            <a href="mailto:indianvirasat09@gmail.com" class="contact-info-link-iv">indianvirasat09@gmail.com</a><br>
+                            <a href="mailto:orders@indianvirasat.com" class="contact-info-link-iv">orders@indianvirasat.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item-iv">
+                        <div class="contact-info-icon-iv">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e96894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="contact-info-label-iv">Business Hours</p>
+                            <p class="contact-info-value-iv">Monday – Saturday<br>10:00 AM – 6:00 PM IST</p>
+                        </div>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="contact-social-iv">
+                        <a href="https://www.instagram.com/indianvirasat/" target="_blank" class="contact-social-btn-iv">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.98 0a6.9 6.9 0 0 1 5.08 1.98A6.94 6.94 0 0 1 24 7.02v9.96c0 2.08-.68 3.87-1.98 5.13A7.14 7.14 0 0 1 16.94 24H7.06a7.06 7.06 0 0 1-5.03-1.89A6.96 6.96 0 0 1 0 16.94V7.02C0 2.8 2.8 0 7.02 0h9.96zm.05 2.23H7.06c-1.45 0-2.7.43-3.53 1.25a4.82 4.82 0 0 0-1.3 3.54v9.92c0 1.5.43 2.7 1.3 3.58a5 5 0 0 0 3.53 1.25h9.88a5 5 0 0 0 3.53-1.25 4.73 4.73 0 0 0 1.4-3.54V7.02a5 5 0 0 0-1.3-3.49 4.82 4.82 0 0 0-3.54-1.3zM12 5.76c3.39 0 6.2 2.8 6.2 6.2a6.2 6.2 0 0 1-12.4 0 6.2 6.2 0 0 1 6.2-6.2zm0 2.22a3.99 3.99 0 0 0-3.97 3.97A3.99 3.99 0 0 0 12 15.92a3.99 3.99 0 0 0 3.97-3.97A3.99 3.99 0 0 0 12 7.98zm6.44-3.77a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"></path></svg>
+                            Instagram
+                        </a>
+                        <a href="https://www.facebook.com/indianvirasat/" target="_blank" class="contact-social-btn-iv">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"></path></svg>
+                            Facebook
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="contact-form-wrap-iv">
+                    <form class="contact-form-iv" onsubmit="submitContact(event)">
+
+                        <div class="contact-row-iv">
+                            <div class="contact-field-iv">
+                                <label class="contact-label-iv">Name <span>*</span></label>
+                                <input type="text" class="contact-input-iv" placeholder="Your name" required>
+                            </div>
+                            <div class="contact-field-iv">
+                                <label class="contact-label-iv">Email <span>*</span></label>
+                                <input type="email" class="contact-input-iv" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="contact-field-iv">
+                            <label class="contact-label-iv">Phone Number</label>
+                            <div class="contact-phone-wrap-iv">
+                                <span class="contact-phone-code-iv">+91</span>
+                                <input type="tel" class="contact-input-iv contact-phone-input-iv" placeholder="Enter phone number">
+                            </div>
+                        </div>
+
+                        <div class="contact-field-iv">
+                            <label class="contact-label-iv">Message <span>*</span></label>
+                            <textarea class="contact-textarea-iv" placeholder="Write your message here..." rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="contact-submit-iv">
+                            <span id="contactBtnText">Send Message</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+
+                    </form>
+
+                    <div id="contactSuccess" class="contact-success-iv" style="display:none;">
+                        <div class="contact-success-icon-iv">✓</div>
+                        <h3>Message Sent!</h3>
+                        <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-iv">
+        <div class="footer-bg-iv"></div>
+        <div class="footer-content-iv">
+            <div class="footer-col-iv">
+                <div class="footer-logo-iv"><img src="https://indianvirasat.com/cdn/shop/files/logo_393_da886e95-4594-4a48-9e39-bb36fb6fa1be.png?height=136&v=1762570639" alt="Indian Virasat"></div>
+                <p class="footer-desc-iv">Blending tradition with modern trends, Indian Virasat celebrates the essence of today's woman through timeless ethnic, fusion and western styles crafted with elegance and detail.</p>
+                <div class="footer-social-iv">
+                    <a href="https://www.facebook.com/indianvirasat/" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"></path></svg></a>
+                    <a href="https://www.instagram.com/indianvirasat/" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.98 0a6.9 6.9 0 0 1 5.08 1.98A6.94 6.94 0 0 1 24 7.02v9.96c0 2.08-.68 3.87-1.98 5.13A7.14 7.14 0 0 1 16.94 24H7.06a7.06 7.06 0 0 1-5.03-1.89A6.96 6.96 0 0 1 0 16.94V7.02C0 2.8 2.8 0 7.02 0h9.96zm.05 2.23H7.06c-1.45 0-2.7.43-3.53 1.25a4.82 4.82 0 0 0-1.3 3.54v9.92c0 1.5.43 2.7 1.3 3.58a5 5 0 0 0 3.53 1.25h9.88a5 5 0 0 0 3.53-1.25 4.73 4.73 0 0 0 1.4-3.54V7.02a5 5 0 0 0-1.3-3.49 4.82 4.82 0 0 0-3.54-1.3zM12 5.76c3.39 0 6.2 2.8 6.2 6.2a6.2 6.2 0 0 1-12.4 0 6.2 6.2 0 0 1 6.2-6.2zm0 2.22a3.99 3.99 0 0 0-3.97 3.97A3.99 3.99 0 0 0 12 15.92a3.99 3.99 0 0 0 3.97-3.97A3.99 3.99 0 0 0 12 7.98zm6.44-3.77a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"></path></svg></a>
+                    <a href="https://www.youtube.com/channel/UCgDsFvXqaD6GMIj4EZmgmXw" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 3.5c.59 0 7.54.02 9.34.5a3.02 3.02 0 0 1 2.12 2.15C24 8.05 24 12 24 12v.04c0 .43-.03 4.03-.5 5.8A3.02 3.02 0 0 1 21.38 20c-1.76.48-8.45.5-9.3.51h-.17c-.85 0-7.54-.03-9.29-.5A3.02 3.02 0 0 1 .5 17.84c-.42-1.61-.49-4.7-.5-5.6v-.5c.01-.9.08-3.99.5-5.6a3.02 3.02 0 0 1 2.12-2.14c1.8-.49 8.75-.51 9.34-.51zM9.54 8.4v7.18L15.82 12 9.54 8.41z"></path></svg></a>
+                    <a href="https://x.com/indianvirasat" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 255 239" fill="currentColor"><path d="M0.621715062,0 L99.074372,131.822652 L0,239 L22.2976578,239 L109.037101,145.164644 L179.120186,239 L255,239 L151.007964,99.7625789 L243.225634,0 L220.927976,0 L141.045235,86.4205874 L76.5015288,0 L0.621715062,0 Z M33,17 L67.897684,17 L222,223 L187.102316,223 L33,17 Z"></path></svg></a>
+                    <a href="https://in.pinterest.com/indianvirasat1/" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-4.82 23c-.03-.85 0-1.85.21-2.76l1.55-6.54s-.39-.77-.39-1.9c0-1.78 1.03-3.1 2.32-3.1 1.09 0 1.62.81 1.62 1.8 0 1.09-.7 2.73-1.06 4.25-.3 1.27.63 2.31 1.89 2.31 2.27 0 3.8-2.92 3.8-6.38 0-2.63-1.77-4.6-4.99-4.6a5.68 5.68 0 0 0-5.9 5.75c0 1.05.3 1.78.78 2.35.23.27.26.37.18.67l-.25.97c-.08.3-.32.4-.6.3-1.67-.69-2.46-2.52-2.46-4.59 0-3.4 2.88-7.5 8.58-7.5 4.58 0 7.6 3.32 7.6 6.88 0 4.7-2.62 8.22-6.48 8.22-1.3 0-2.51-.7-2.93-1.5l-.84 3.3c-.26.93-.76 1.86-1.21 2.58A11.99 11.99 0 0 0 24 12 12 12 0 0 0 12 0z"></path></svg></a>
+                </div>
+            </div>
+            <div class="footer-col-iv">
+                <h4 class="footer-col-title-iv">INFO & SUPPORT</h4>
+                <ul class="footer-links-iv">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="privacy-policy.html">Privacy policy</a></li>
+                    <li><a href="terms.html">Terms & Condition</a></li>
+                    <li><a href="refund-policy.html">Refund & Exchange Policy</a></li>
+                    <li><a href="shipping-policy.html">Shipping & Delivery Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col-iv">
+                <h4 class="footer-col-title-iv">QUICK LINKS</h4>
+                <ul class="footer-links-iv">
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="search.html">Search</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="#">Profile</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col-iv">
+                <h4 class="footer-col-title-iv">JOIN OUR EMAIL LIST</h4>
+                <p class="footer-newsletter-desc-iv">Get exclusive deals and early access to new products.</p>
+                <form class="footer-email-form-iv" onsubmit="return false;">
+                    <input type="email" placeholder="Email address" class="footer-email-input-iv">
+                    <button type="submit" class="footer-email-btn-iv">→</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom-iv"><p>© 2025 indianvirasat.com</p></div>
+    </footer>
+
+    <style>
+        /* Contact Page */
+        .contact-main-iv { }
+        .contact-wrap-iv { max-width: 1100px; margin: 0 auto; padding: 56px 24px 80px; box-sizing: border-box; }
+        .contact-title-iv { font-size: 28px; font-weight: 700; color: #111; margin-bottom: 10px; }
+        .contact-subtitle-iv { font-size: 14px; color: #777; margin-bottom: 48px; line-height: 1.6; }
+        .contact-layout-iv { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start; }
+        /* Info */
+        .contact-info-iv { display: flex; flex-direction: column; gap: 28px; }
+        .contact-info-item-iv { display: flex; gap: 16px; align-items: flex-start; }
+        .contact-info-icon-iv { width: 40px; height: 40px; background: #fde8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .contact-info-label-iv { font-size: 11px; font-weight: 700; color: #e96894; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+        .contact-info-value-iv { font-size: 13px; color: #555; line-height: 1.7; }
+        .contact-info-link-iv { font-size: 13px; color: #555; text-decoration: none; line-height: 1.8; display: block; }
+        .contact-info-link-iv:hover { color: #e96894; }
+        .contact-social-iv { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+        .contact-social-btn-iv { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; font-weight: 500; color: #444; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+        .contact-social-btn-iv:hover { border-color: #e96894; color: #e96894; }
+        /* Form */
+        .contact-form-iv { display: flex; flex-direction: column; gap: 20px; }
+        .contact-row-iv { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .contact-field-iv { display: flex; flex-direction: column; gap: 6px; }
+        .contact-label-iv { font-size: 11px; font-weight: 700; color: #444; letter-spacing: 0.05em; text-transform: uppercase; }
+        .contact-label-iv span { color: #e96894; }
+        .contact-input-iv { width: 100%; padding: 12px 16px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 13px; font-family: Montserrat, sans-serif; color: #222; outline: none; background: #fafafa; transition: border-color 0.2s, box-shadow 0.2s; }
+        .contact-input-iv:focus { border-color: #e96894; box-shadow: 0 0 0 3px rgba(233,104,148,0.1); background: #fff; }
+        .contact-input-iv::placeholder { color: #bbb; }
+        .contact-phone-wrap-iv { display: flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; background: #fafafa; transition: border-color 0.2s; }
+        .contact-phone-wrap-iv:focus-within { border-color: #e96894; box-shadow: 0 0 0 3px rgba(233,104,148,0.1); background: #fff; }
+        .contact-phone-code-iv { padding: 12px 14px; font-size: 13px; font-weight: 600; color: #444; border-right: 1px solid #e0e0e0; background: #f5f5f5; flex-shrink: 0; }
+        .contact-phone-input-iv { border: none !important; box-shadow: none !important; background: transparent !important; }
+        .contact-select-iv { cursor: pointer; }
+        .contact-textarea-iv { width: 100%; padding: 12px 16px; border: 1px solid #e0e0e0; border-radius: 4px; font-size: 13px; font-family: Montserrat, sans-serif; color: #222; outline: none; resize: vertical; background: #fafafa; transition: border-color 0.2s, box-shadow 0.2s; line-height: 1.6; }
+        .contact-textarea-iv:focus { border-color: #e96894; box-shadow: 0 0 0 3px rgba(233,104,148,0.1); background: #fff; }
+        .contact-textarea-iv::placeholder { color: #bbb; }
+        .contact-submit-iv { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 32px; background: #111; color: #fff; border: none; border-radius: 4px; font-size: 13px; font-weight: 600; font-family: Montserrat, sans-serif; letter-spacing: 0.05em; cursor: pointer; transition: background 0.2s; align-self: flex-start; }
+        .contact-submit-iv:hover { background: #e96894; }
+        /* Success */
+        .contact-success-iv { text-align: center; padding: 48px 20px; }
+        .contact-success-icon-iv { width: 56px; height: 56px; background: #e96894; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px; }
+        .contact-success-iv h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .contact-success-iv p { font-size: 13px; color: #666; }
+        /* Footer */
+        .footer-iv { position: relative; width: 100%; background: #fff5f7; }
+        .footer-bg-iv { position: absolute; inset: 0; background: url('https://indianvirasat.com/cdn/shop/files/footer_bg.webp?v=1770023776') bottom center / 100% auto no-repeat; pointer-events: none; }
+        .footer-content-iv { position: relative; max-width: 1450px; margin: 0 auto; padding: 48px 40px 340px; display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 1.8fr; gap: 40px; box-sizing: border-box; }
+        .footer-logo-iv { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .footer-logo-iv img { height: 48px; width: auto; }
+        .footer-desc-iv { font-size: 12px; color: #555; line-height: 1.7; margin: 0 0 16px; }
+        .footer-social-iv { display: flex; gap: 14px; color: #333; }
+        .footer-social-iv a { color: #333; text-decoration: none; } .footer-social-iv a:hover { color: #e96894; }
+        .footer-col-title-iv { font-size: 13px; font-weight: 700; color: #222; letter-spacing: 0.08em; margin: 0 0 16px; text-transform: uppercase; }
+        .footer-links-iv { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links-iv a { font-size: 13px; color: #555; text-decoration: none; } .footer-links-iv a:hover { color: #e96894; }
+        .footer-newsletter-desc-iv { font-size: 12px; color: #555; margin: 0 0 14px; line-height: 1.6; }
+        .footer-email-form-iv { display: flex; border: 1px solid #ccc; border-radius: 100px; overflow: hidden; background: #fff; }
+        .footer-email-input-iv { flex: 1; padding: 12px 20px; border: none; outline: none; font-size: 13px; background: transparent; }
+        .footer-email-btn-iv { background: transparent; color: #222; border: none; padding: 12px 20px; cursor: pointer; font-size: 18px; } .footer-email-btn-iv:hover { color: #e96894; }
+        .footer-bottom-iv { position: relative; text-align: center; padding: 16px; font-size: 12px; color: #888; }
+        @media (max-width: 900px) { .contact-layout-iv { grid-template-columns: 1fr; gap: 40px; } .contact-row-iv { grid-template-columns: 1fr; } }
+        @media (max-width: 1024px) { .footer-content-iv { grid-template-columns: 1fr 1fr; gap: 32px; } }
+        @media (max-width: 600px) { .footer-content-iv { grid-template-columns: 1fr; padding: 32px 20px 24px; } }
+    </style>
+
+    <script>
+        function submitContact(e) {
+            e.preventDefault();
+            var btn = document.querySelector('.contact-submit-iv');
+            document.getElementById('contactBtnText').textContent = 'Sending...';
+            btn.disabled = true;
+            setTimeout(function() {
+                document.querySelector('.contact-form-iv').style.display = 'none';
+                document.getElementById('contactSuccess').style.display = 'block';
+            }, 1000);
+        }
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        });
+        document.getElementById('closeMobileMenu').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        });
+        document.getElementById('overlay').addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        });
+        var lastScrollTop = 0;
+        var navbar = document.getElementById('navbar-wrapper');
+        window.addEventListener('scroll', function() {
+            var st = window.pageYOffset || document.documentElement.scrollTop;
+            navbar.style.transform = st > lastScrollTop && st > 80 ? 'translateY(-100%)' : 'translateY(0)';
+            lastScrollTop = st <= 0 ? 0 : st;
+        });
+    </script>
+</body>
+</html>
